@@ -13,12 +13,12 @@ Six phases, each building on the last. The backend owns the data and the rules, 
 
 ## Phase 1: Backend data and read API
 Builds the database, the seeding and the read-only operations the agent and dashboard need.
-- [ ] `GET /api/claims` lists all 25 claims in queue order, each with its state
-- [ ] `GET /api/claims/CLM-1001` returns the claim with its policy, plan limits, add-ons and the customer's claim history
-- [ ] `GET /api/policy-wording`, `GET /api/instructions` and `GET /api/handlers` return their content
-- [ ] Each operation has an `operation_id`, a one-line docstring and no optional inputs (checked by a test over the OpenAPI schema)
-- [ ] A test shows no file under `data/evals/` is read
-- [ ] `npm run check:python` passes with 80%+ coverage
+- [x] `GET /api/claims` lists all 25 claims in queue order, each with its state
+- [x] `GET /api/claims/CLM-1001` returns the claim with its policy, plan limits, add-ons and the customer's claim history
+- [x] `GET /api/policy-wording`, `GET /api/instructions` and `GET /api/handlers` return their content
+- [x] Each operation has an `operation_id`, a one-line docstring and no optional inputs (checked by a test over the OpenAPI schema)
+- [x] A test shows no file under `data/evals/` is read
+- [x] `npm run check:python` passes with 80%+ coverage
 
 ## Phase 2: Backend workflow and the payment rule
 Adds the operations that move a claim through its states.
