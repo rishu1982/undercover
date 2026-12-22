@@ -40,10 +40,10 @@ Replaces the hello-world agent with one that decides claims.
 
 ## Phase 4: Dashboard queue, claim and instructions
 Builds the three screens in the brand's fonts, colors and light and dark modes.
-- [ ] Queue: each claim's id, customer, type, amount and a colored state badge, filterable by state
-- [ ] Claim: story, items, documents, policy and history, then the decision, payout, reason and section
-- [ ] Instructions: the agent's instructions, read only
-- [ ] Vitest covers each screen; `npm run check:ts` passes with 80%+ coverage
+- [x] Queue: each claim's id, customer, type, amount and a colored state badge, filterable by state
+- [x] Claim: story, items, documents, policy and history, then the decision, payout, reason and section
+- [x] Instructions: the agent's instructions, read only
+- [x] Vitest covers each screen; `npm run check:ts` passes with 80%+ coverage
 
 ## Phase 5: Live steps and sign-off
 - [ ] While a claim is in progress its page shows the steps as they arrive, without a reload
