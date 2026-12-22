@@ -7,7 +7,9 @@ from agent import __main__ as cli
 from agent import main
 from backend.main import app
 
-REASON = "The airline canceled the flight. Section 3 covers the hotel, meals and taxis."
+REASON = (
+    "The airline canceled the flight → section 3 covers the hotel, meals and taxis."
+)
 
 
 class StubModel(GenericFakeChatModel):
@@ -69,6 +71,7 @@ def test_approval_paid_in_full():
     assert '"claim_id": "CLM-1001"' in steps[1]["content"]
     assert steps[3]["content"].startswith("# UnderCover Travel Insurance")
     assert steps[6]["content"] == 'pay_claim {"amount": 420}'
+    assert "flight → section 3" in steps[4]["content"]
 
 
 def test_decline():

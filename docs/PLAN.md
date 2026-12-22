@@ -52,6 +52,6 @@ Builds the three screens in the brand's fonts, colors and light and dark modes.
 - [x] `npm run e2e` passes
 
 ## Phase 6: The pilot end to end
-- [ ] Run the agent over the queue with the backend and dashboard up
-- [ ] With the Playwright MCP server, watch steps appear live, sign off a claim over $1,000 and take screenshots in both modes
-- [ ] `docs/STATUS.md` gives the commands and what's built; `npm run check` passes
+- [x] Run the agent over the queue with the backend and dashboard up. On `openrouter/free`, stopped after CLM-1003 to save the free daily allowance: CLM-1001 and CLM-1002 approved and paid, CLM-1003 approved at $1,350 and held for sign-off
+- [x] With the Playwright MCP server, watch steps appear live, sign off a claim over $1,000 and take screenshots in both modes
+- [x] `docs/STATUS.md` gives the commands and what's built; `npm run check` passes

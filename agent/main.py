@@ -52,7 +52,7 @@ def tools(claim_id: str) -> list[BaseTool]:
     @tool
     def get_claim() -> str:
         """Get the claim in full: story, items, documents, policy, plan and history."""
-        return json.dumps(get(f"/api/claims/{claim_id}"))
+        return json.dumps(get(f"/api/claims/{claim_id}"), ensure_ascii=False)
 
     @tool
     def get_policy_wording() -> str:
@@ -114,7 +114,11 @@ def steps(message: BaseMessage) -> list[tuple[str, str]]:
     found = [("reply", str(message.text))] if message.text else []
     if isinstance(message, AIMessage):
         for call in message.tool_calls:
-            args = f" {json.dumps(call['args'])}" if call["args"] else ""
+            args = (
+                f" {json.dumps(call['args'], ensure_ascii=False)}"
+                if call["args"]
+                else ""
+            )
             found.append(("tool_call", call["name"] + args))
     return found
 
