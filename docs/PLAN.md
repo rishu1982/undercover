@@ -32,11 +32,11 @@ Adds the operations that move a claim through its states.
 
 ## Phase 3: The UnderCover Agent
 Replaces the hello-world agent with one that decides claims.
-- [ ] Tools: get the claim, get the policy wording, record the decision, pay the claim, all through the API
-- [ ] `run(claim_id, thread_id)` fetches its instructions from the backend and posts each step as it goes
-- [ ] `uv run -m agent` works every waiting claim in queue order; `uv run -m agent CLM-1001` works one
-- [ ] Stub-model tests cover an approval paid in full, a decline, and an over-limit approval whose payment is blocked
-- [ ] A live run on CLM-1001 (about a cent with GPT-6 Luna) decides it with a reason and a policy section
+- [x] Tools: get the claim, get the policy wording, record the decision, pay the claim, all through the API
+- [x] `run(claim_id, thread_id)` fetches its instructions from the backend and posts each step as it goes
+- [x] `uv run -m agent` works every waiting claim in queue order; `uv run -m agent CLM-1001` works one
+- [x] Stub-model tests cover an approval paid in full, a decline, and an over-limit approval whose payment is blocked
+- [x] A live run on CLM-1001 (about a cent with GPT-6 Luna) decides it with a reason and a policy section. Run with `MODEL_NAME=openrouter/free`, as the OpenRouter account has no credits: approved, $420 paid, section 3
 
 ## Phase 4: Dashboard queue, claim and instructions
 Builds the three screens in the brand's fonts, colors and light and dark modes.
