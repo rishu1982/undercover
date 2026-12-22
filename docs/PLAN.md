@@ -46,10 +46,10 @@ Builds the three screens in the brand's fonts, colors and light and dark modes.
 - [x] Vitest covers each screen; `npm run check:ts` passes with 80%+ coverage
 
 ## Phase 5: Live steps and sign-off
-- [ ] While a claim is in progress its page shows the steps as they arrive, without a reload
-- [ ] A claim awaiting sign-off shows a handler picker and a Sign off button; signing off shows the payment
-- [ ] Playwright tests drive the flow through the API on a fresh database, with no model
-- [ ] `npm run e2e` passes
+- [x] While a claim is in progress its page shows the steps as they arrive, without a reload
+- [x] A claim awaiting sign-off shows a handler picker and a Sign off button; signing off shows the payment
+- [x] Playwright tests drive the flow through the API on a fresh database, with no model
+- [x] `npm run e2e` passes
 
 ## Phase 6: The pilot end to end
 - [ ] Run the agent over the queue with the backend and dashboard up

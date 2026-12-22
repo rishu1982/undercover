@@ -1,16 +1,25 @@
-import { type Claim, usePoll } from "./api";
+import { type Claim, type Handler, usePoll } from "./api";
 import { Badge } from "./Badge";
 import { DECISION_LABELS, day, money, words } from "./format";
+import { SignOff } from "./SignOff";
+import { Steps } from "./Steps";
 
-function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
+function DecisionPanel({
+  claim,
+  handlers,
+  onSignedOff,
+}: Readonly<{ claim: Claim; handlers: Handler[]; onSignedOff: () => void }>) {
   const { decision, payment } = claim;
+  const signedOffBy = handlers.find(
+    (handler) => handler.handler_id === payment?.signed_off_by,
+  );
   if (!decision) {
     return (
       <div className="panel">
         <h2>Decision</h2>
         <p className="muted">
           {claim.status === "in_progress"
-            ? "The agent is working on this claim."
+            ? "The agent hasn't decided yet."
             : "The agent hasn't worked this claim yet."}
         </p>
       </div>
@@ -34,14 +43,22 @@ function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
         <p className="paid">
           Paid <span className="mono">{money(payment.amount)}</span> on{" "}
           {day(payment.paid_at)}
-          {payment.signed_off_by && `, signed off by ${payment.signed_off_by}`}
+          {signedOffBy && `, signed off by ${signedOffBy.name}`}
         </p>
       )}
       {claim.status === "awaiting_sign_off" && (
-        <p className="alert">
-          The payout is over $1,000.00, so the payment waits for a
-          handler&apos;s sign-off.
-        </p>
+        <>
+          <p className="alert">
+            The payout is over $1,000.00, so the payment waits for a
+            handler&apos;s sign-off.
+          </p>
+          <SignOff
+            claimId={claim.claim_id}
+            payout={decision.payout}
+            handlers={handlers}
+            onSignedOff={onSignedOff}
+          />
+        </>
       )}
     </div>
   );
@@ -148,7 +165,12 @@ function HistoryPanel({ claim }: Readonly<{ claim: Claim }>) {
 }
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, failed } = usePoll<Claim>(`/api/claims/${claimId}`);
+  const {
+    data: claim,
+    failed,
+    reload,
+  } = usePoll<Claim>(`/api/claims/${claimId}`);
+  const { data: handlers = [] } = usePoll<Handler[]>("/api/handlers", 60000);
 
   if (!claim) {
     return (
@@ -177,7 +199,12 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
       </div>
       <div className="columns">
         <div className="column">
-          <DecisionPanel claim={claim} />
+          <DecisionPanel
+            claim={claim}
+            handlers={handlers}
+            onSignedOff={reload}
+          />
+          <Steps claimId={claim.claim_id} status={claim.status} />
           <StoryPanel claim={claim} />
         </div>
         <div className="column">

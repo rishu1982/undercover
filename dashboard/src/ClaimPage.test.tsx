@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { ClaimPage } from "./ClaimPage";
-import { claim, serve } from "./fixtures";
+import { claim, handlers, serve } from "./fixtures";
 
 afterEach(() => {
   cleanup();
@@ -52,6 +52,7 @@ it("shows a signed-off payment and a decline", async () => {
       ...claim,
       payment: { ...claim.payment, signed_off_by: "HND-01" },
     },
+    "/api/handlers": handlers,
     "/api/claims/CLM-1002": {
       ...claim,
       decision: { ...claim.decision, decision: "decline", payout: 0 },
@@ -59,7 +60,7 @@ it("shows a signed-off payment and a decline", async () => {
     },
   });
   render(<ClaimPage claimId="CLM-1003" />);
-  expect(await screen.findByText(/signed off by HND-01/)).toBeDefined();
+  expect(await screen.findByText(/signed off by Dana Whitfield/)).toBeDefined();
   cleanup();
   render(<ClaimPage claimId="CLM-1002" />);
   expect(await screen.findByText("Declined")).toBeDefined();
@@ -89,7 +90,7 @@ it("says when the agent hasn't decided yet", async () => {
   cleanup();
   render(<ClaimPage claimId="CLM-1005" />);
   expect(
-    await screen.findByText("The agent is working on this claim."),
+    await screen.findByText("The agent hasn't decided yet."),
   ).toBeDefined();
 });
 

@@ -137,18 +137,25 @@ export const handlers: Handler[] = [
     handler_id: "HND-01",
     name: "Dana Whitfield",
     role: "Senior Claims Handler",
+    can_approve_over_limit: true,
   },
-  { handler_id: "HND-02", name: "Marcus Oyelaran", role: "Claims Handler" },
+  {
+    handler_id: "HND-02",
+    name: "Marcus Oyelaran",
+    role: "Claims Handler",
+    can_approve_over_limit: false,
+  },
 ];
 
 export function serve(routes: Record<string, unknown>) {
-  const fetch = vi.fn((path: string) =>
-    Promise.resolve(
-      path in routes
-        ? new Response(JSON.stringify(routes[path]))
-        : new Response("{}", { status: 404 }),
-    ),
-  );
+  const fetch = vi.fn((path: string, init?: RequestInit) => {
+    const key = init?.method === "POST" ? `POST ${path}` : path;
+    return Promise.resolve(
+      key in routes
+        ? new Response(JSON.stringify(routes[key]))
+        : new Response('{"detail": "Not found."}', { status: 404 }),
+    );
+  });
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }

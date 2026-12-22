@@ -358,3 +358,120 @@ tbody tr + tr td {
   line-height: 1.55;
   margin: 0;
 }
+
+.working {
+  background: var(--marigold);
+  color: var(--midnight);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.step + .step {
+  border-top: 1px solid var(--rule);
+}
+
+.step-time {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 0.15rem;
+}
+
+.step-body p {
+  margin: 0;
+}
+
+.step-body code {
+  overflow-wrap: anywhere;
+}
+
+.step-label {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.step-reply .step-label {
+  color: var(--green-text);
+}
+
+.step-tool_call .step-label {
+  color: var(--marigold-text);
+}
+
+.step-tool_result .step-label {
+  color: var(--coral-text);
+}
+
+.step-body summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.step-result {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 20rem;
+  overflow-y: auto;
+  background: var(--page);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+.sign-off {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.sign-off label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sign-off select,
+.sign-off button {
+  font: inherit;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+}
+
+.sign-off select {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.sign-off button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sign-off button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sign-off .alert {
+  flex-basis: 100%;
+  margin: 0;
+}
