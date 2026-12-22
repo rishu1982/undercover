@@ -22,13 +22,13 @@ Builds the database, the seeding and the read-only operations the agent and dash
 
 ## Phase 2: Backend workflow and the payment rule
 Adds the operations that move a claim through its states.
-- [ ] Start moves a claim to `in_progress`; steps can be added and listed in order
-- [ ] Recording a decision takes the decision, payout, two-or-three-sentence reason and policy section
-- [ ] Paying $1,000 or less on an approved claim records the payment and the claim is `decided`
-- [ ] An approval over $1,000 goes to `awaiting_sign_off`; paying it returns 403 and records nothing
-- [ ] A handler's sign-off releases the payment and the claim is `decided`
-- [ ] Paying twice, paying a declined claim or paying a different amount from the payout is refused
-- [ ] A curl session through the whole flow on a fresh database shows each response above
+- [x] Start moves a claim to `in_progress`; steps can be added and listed in order
+- [x] Recording a decision takes the decision, payout, two-or-three-sentence reason and policy section
+- [x] Paying $1,000 or less on an approved claim records the payment and the claim is `decided`
+- [x] An approval over $1,000 goes to `awaiting_sign_off`; paying it returns 403 and records nothing
+- [x] A handler's sign-off releases the payment and the claim is `decided`
+- [x] Paying twice, paying a declined claim or paying a different amount from the payout is refused
+- [x] A curl session through the whole flow on a fresh database shows each response above
 
 ## Phase 3: The UnderCover Agent
 Replaces the hello-world agent with one that decides claims.
