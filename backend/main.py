@@ -11,7 +11,7 @@ from typing import Annotated, Any, Literal
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from backend import db
+from backend import db, seed
 
 INSTRUCTIONS = Path(__file__).parent / "instructions.md"
 
@@ -20,7 +20,7 @@ INSTRUCTIONS = Path(__file__).parent / "instructions.md"
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Create the database from data/ the first time the backend starts."""
     if not db.path().exists():
-        db.reset()
+        seed.reset()
     yield
 
 

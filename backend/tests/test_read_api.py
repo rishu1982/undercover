@@ -2,7 +2,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from backend import db
+from backend import seed
 from backend.main import app
 
 client = TestClient(app)
@@ -94,8 +94,8 @@ def test_seeding_never_reads_the_evals(monkeypatch):
         return original(self, *args, **kwargs)
 
     monkeypatch.setattr(Path, "read_text", spy)
-    db.reset()
-    evals = (db.DATA / "evals").resolve()
+    seed.reset()
+    evals = (seed.DATA / "evals").resolve()
     assert read
     assert not [p for p in read if p.is_relative_to(evals)]
 
