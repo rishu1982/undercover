@@ -24,6 +24,11 @@ Our goal is to handle claims straight through, as accurately as our handlers do.
 - What the agent is doing on a claim while it works, step by step.
 - The agent's instructions, read only.
 
+## What the team needs to do
+
+- Start the agent from the queue: on one waiting claim, or on every waiting claim at once, in queue order. The agent works one claim at a time.
+- Reset a decided claim, or every claim at once, back to waiting so the agent can try again. A reset clears the claim's decision, payment and steps. A claim the agent is working on can't be reset.
+
 ## Rules
 
 - A payout over $1,000 needs a handler's sign-off. The agent can approve such a claim, but the payment waits until a handler signs off. The system must block the payment until then, even if the agent tries to pay.

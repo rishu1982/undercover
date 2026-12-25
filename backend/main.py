@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from backend import db, seed
+from backend.runner import worker
 
 INSTRUCTIONS = Path(__file__).parent / "instructions.md"
 
@@ -149,7 +150,7 @@ def list_handlers(conn: Db) -> list[dict[str, Any]]:
 
 
 class Step(BaseModel):
-    kind: Literal["tool_call", "tool_result", "reply"]
+    kind: Literal["tool_call", "tool_result", "reply", "error"]
     content: str
 
 
@@ -312,3 +313,63 @@ def sign_off_claim(claim_id: str, sign_off: SignOff, conn: Db) -> dict[str, Any]
         "SELECT payout FROM decisions WHERE claim_id = ?", (claim_id,)
     ).fetchone()["payout"]
     return pay(conn, claim_id, payout, sign_off.handler_id)
+
+
+def clear(conn: sqlite3.Connection, claim_id: str) -> None:
+    """Remove a claim's decision, payment and steps and put it back to waiting."""
+    for table in ("decisions", "payments", "steps"):
+        conn.execute(
+            f"DELETE FROM {table} WHERE claim_id = ?",  # noqa: S608
+            (claim_id,),
+        )
+    set_status(conn, claim_id, "waiting")
+
+
+@app.get("/api/queue", operation_id="get_queue")
+def get_queue() -> dict[str, list[str]]:
+    """List the claims queued for the agent from the dashboard, in order."""
+    return {"queued": list(worker.queued)}
+
+
+@app.post("/api/claims/{claim_id}/process", operation_id="process_claim")
+def process_claim(claim_id: str, conn: Db) -> dict[str, list[str]]:
+    """Queue a waiting claim for the agent, which works it in the background."""
+    status = claim_row(conn, claim_id)["status"]
+    if status != "waiting":
+        raise HTTPException(409, f"Claim {claim_id} is {status}, not waiting.")
+    if claim_id in worker.queued:
+        raise HTTPException(409, f"Claim {claim_id} is already queued.")
+    return {"queued": worker.add([claim_id])}
+
+
+@app.post("/api/queue/process", operation_id="process_queue")
+def process_queue(conn: Db) -> dict[str, list[str]]:
+    """Queue every waiting claim for the agent, in queue order."""
+    rows = conn.execute(
+        "SELECT claim_id FROM claims WHERE status = 'waiting' ORDER BY rowid"
+    ).fetchall()
+    return {"queued": worker.add([row["claim_id"] for row in rows])}
+
+
+@app.post("/api/claims/{claim_id}/reset", operation_id="reset_claim")
+def reset_claim(claim_id: str, conn: Db) -> dict[str, str]:
+    """Put a claim back to waiting, clearing its decision, payment and steps."""
+    if claim_row(conn, claim_id)["status"] == "in_progress" or (
+        claim_id in worker.queued
+    ):
+        raise HTTPException(409, f"The agent is working on claim {claim_id}.")
+    clear(conn, claim_id)
+    return {"claim_id": claim_id, "status": "waiting"}
+
+
+@app.post("/api/queue/reset", operation_id="reset_queue")
+def reset_queue(conn: Db) -> dict[str, int]:
+    """Put every claim back to waiting, clearing all decisions, payments and steps."""
+    if worker.queued:
+        raise HTTPException(
+            409, "The agent is still working through the queue. Reset when it's done."
+        )
+    rows = conn.execute("SELECT claim_id FROM claims").fetchall()
+    for row in rows:
+        clear(conn, row["claim_id"])
+    return {"reset": len(rows)}

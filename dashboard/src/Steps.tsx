@@ -31,7 +31,10 @@ function StepContent({ step }: Readonly<{ step: Step }>) {
   }
   return (
     <p>
-      <span className="step-label">Agent</span> {step.content}
+      <span className="step-label">
+        {step.kind === "error" ? "Stopped" : "Agent"}
+      </span>{" "}
+      {step.content}
     </p>
   );
 }

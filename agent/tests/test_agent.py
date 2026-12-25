@@ -125,6 +125,7 @@ def test_unknown_claim_raises():
 def test_model_name(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.delenv("MODEL_NAME", raising=False)
-    assert main.model().model_name == "openai/gpt-6-luna"
-    monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+    monkeypatch.setenv("MODEL_NAME", "openai/gpt-6-luna")
+    assert main.model().model_name == "openai/gpt-6-luna"
+    assert main.model().request_timeout == main.MODEL_TIMEOUT_SECONDS

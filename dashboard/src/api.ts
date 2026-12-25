@@ -90,9 +90,18 @@ export interface Claim {
 
 export interface Step {
   step_id: number;
-  kind: "tool_call" | "tool_result" | "reply";
+  kind: "tool_call" | "tool_result" | "reply" | "error";
   content: string;
   created_at: string;
+}
+
+export interface QueueState {
+  queued: string[];
+}
+
+export interface ActionAnswer {
+  queued?: string[];
+  reset?: number;
 }
 
 export interface Handler {

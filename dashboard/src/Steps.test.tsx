@@ -25,3 +25,14 @@ it("says when the agent is working and has no steps yet", async () => {
   expect(await screen.findByText("No steps yet.")).toBeDefined();
   expect(screen.getByText(/The agent is working on this claim/)).toBeDefined();
 });
+
+it("shows why the agent stopped", async () => {
+  serve({
+    "/api/claims/CLM-1003/steps": [
+      { ...steps[2], kind: "error", content: "The agent stopped: no credits" },
+    ],
+  });
+  render(<Steps claimId="CLM-1003" status="waiting" />);
+  expect(await screen.findByText("Stopped")).toBeDefined();
+  expect(screen.getByText(/The agent stopped: no credits/)).toBeDefined();
+});
